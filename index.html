@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재택 외화 부업 지도</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="영어·한국어로 집에서 건별로 외화를 벌 수 있는 상시 모집 플랫폼 모음. AI 답변 평가, 번역·전사, 재능 판매, 사진·영상 판매.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1714);--ink:light-dark(#10211d,#e8f1ee);--mut:light-dark(#53645f,#9fb2ac);
+--line:light-dark(#dde5e2,#23332e);--card:light-dark(#ffffff,#122320);--soft:light-dark(#f2f7f5,#0f1d1a);
+--g:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00463c,#bfe89a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans KR",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;border-bottom:1px solid #0b5a4e;padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(16px,5vw);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--lime)}
+nav a:hover,nav a:focus-visible{background:#0b5a4e}
+nav b{flex:none;padding:8px 12px 8px 0;font-size:14px;color:#fff}
+.hero{background:var(--g);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:16px}
+.hero p{color:#d6e9e2;margin:0 0 12px;max-width:34em}
+.hero .lead{font-size:18px;color:#fff}
+.meta{font-size:13px;color:#a9cfc4}
+.goal{background:#0b5a4e;border-radius:18px;padding:22px}
+.goal h2{font-size:20px;margin-bottom:4px;color:#fff}
+.goal .sum{font-family:"Inter Tight",sans-serif;font-size:clamp(36px,6vw,54px);font-weight:700;color:var(--lime);line-height:1}
+.goal .sub{font-size:14px;color:#cfe5dd;margin:6px 0 18px}
+.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;background:#073d35;position:relative}
+.bar span{display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar .a{background:var(--lime);color:var(--g)}
+.bar .b{background:var(--coral);color:#2a0d07}
+.tick{display:flex;justify-content:space-between;font-size:13px;color:#cfe5dd;margin-top:8px}
+.legend{display:grid;gap:8px;margin-top:16px;font-size:14px}
+.legend div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #1d6c5f;padding-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.checks{background:var(--soft)}
+.checks h2,.sec h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:8px}
+.intro{color:var(--mut);margin:0 0 22px;max-width:44em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.three div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.three h3{font-size:17px;margin-bottom:6px}
+.three p{margin:0;color:var(--mut);font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+:root[data-theme=dark] .filters button[aria-pressed=true]{background:var(--lime);color:var(--g)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .filters button[aria-pressed=true]{background:var(--lime);color:var(--g)}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.count{font-size:14px;color:var(--mut);margin:6px 0 20px}
+.cat{margin-top:34px}
+.cat h3{font-size:22px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.cat h3 small{font:14px Inter,"Noto Sans KR",sans-serif;color:var(--mut)}
+.cat>p{color:var(--mut);margin:6px 0 16px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.job h4{margin:0;font:600 17px/1.3 "Inter Tight","Noto Sans KR",sans-serif}
+.lv{flex:none;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.l1{background:#dff3c4;color:#24470a}.l2{background:#fde3c8;color:#6a3405}.l3{background:#ffd9d2;color:#7a1d0e}
+.job p{margin:0;font-size:15px}
+.pay{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:18px;color:var(--acc)}
+.reg{font-size:13px;color:var(--mut);margin-top:-4px}
+.note{color:var(--mut);font-size:14px!important}
+.warn{color:var(--coral);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--g);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
+:root[data-theme=dark] .btn:not(.alt){background:var(--lime);color:var(--g)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.alt){background:var(--lime);color:var(--g)}}
+.job[hidden],.cat[hidden]{display:none}
+.url{display:none}
+.empty{display:none;padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
+.plans{background:var(--soft)}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.plan h3{font-size:19px;margin-bottom:4px}
+.plan .tot{font-family:"Inter Tight",sans-serif;font-size:30px;font-weight:700;color:var(--acc)}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--g)}
+:root[data-theme=dark] .track span{background:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .track span{background:var(--lime)}}
+.track .c{background:var(--coral)!important}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:0}
+ol.steps li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+@media(max-width:560px){ol.steps li{grid-template-columns:minmax(0,1fr);gap:4px}}
+ol.steps b{color:var(--acc);font-family:"Inter Tight","Noto Sans KR",sans-serif}
+ol.steps p{margin:0}
+footer{background:var(--g);color:#cfe5dd;font-size:14px}
+footer a{color:var(--lime)}
+footer ul{margin:8px 0 0;padding-left:18px}
+</style>
+</head>
+<body>
+<style>
+.out{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.out li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.out li span{color:var(--mut)}
+@media(max-width:560px){.out li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.bar .d{background:#ffffff;color:var(--g)}
+</style>
+<nav><div class="wrap">
+<b>외화 부업 지도</b>
+<a href="#checks">시작 전 체크</a>
+<a href="#jobs">일감 모음</a>
+<a href="#ai">AI 평가</a>
+<a href="#trans">번역·전사</a>
+<a href="#gig">재능 판매</a>
+<a href="#photo">사진·영상 판매</a>
+<a href="#plans">월 조합 예시</a>
+<a href="#steps">실행 순서</a>
+<a href="#removed">뺀 곳</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+<div>
+<h1>아무 때나 한 건씩, 외화 버는 곳만</h1>
+<p class="lead">결론: AI 답변 평가를 중심에 두고 번역과 전사를 건별로 채우면, 정해진 시간 없이 주 9시간 정도로 월 100만원 근처를 노릴 수 있어.</p>
+<p>정해진 시간에 해야 하는 튜터링, 계약 구조인 채용 공고, 중국어·일본어가 필요한 일은 전부 뺐어. 영어와 한국어만 있으면 되는 곳이야. 여기 있는 곳은 언제든 가입할 수 있고, 내가 원할 때 일감 하나를 골라서 끝내면 그만큼 받는 플랫폼이야.</p>
+<p class="meta">2026년 12월 20일, 각 플랫폼의 가입·지원 페이지를 직접 확인하고 넣었어. 확인 못 한 조건은 카드에 "확실하지 않음"으로 표시했어.</p>
+</div>
+<div class="goal" aria-label="월 조합 예시">
+<h2>예시: 월 약 100만원 ≈ $700</h2>
+<div class="sum">≈ $705</div>
+<div class="sub">바로 시작형 조합 예상, 약 99만원 · 주 9시간 안팎</div>
+<div class="bar"><span class="a" style="width:61%">AI 평가 $430</span><span class="b" style="width:22%">전사 $155</span><span class="d" style="width:17%">번역 $120</span></div>
+<div class="tick"><span>$0</span><span>$700</span></div>
+<div class="legend">
+<div><span><i style="background:var(--lime)"></i>AI 평가 주 5시간 × $20</span><b>$430</b></div>
+<div><span><i style="background:var(--coral)"></i>전사 주 3시간 × 약 $12</span><b>$155</b></div>
+<div><span><i style="background:#fff"></i>번역 월 1,500단어 × $0.08</span><b>$120</b></div>
+</div>
+<p class="meta" style="margin-top:12px">AI 평가 $20은 공고의 "최대 $40"보다 낮춰 잡은 값이고, 전사 시급 $12는 오디오 분당 단가로 추정한 값이야. 둘 다 추측이야. 환율은 1달러 = 1,400원대로 잡았어.</p>
+</div>
+</div></header>
+
+<section class="band checks" id="checks"><div class="wrap">
+<h2>가입 전에 3가지만 먼저</h2>
+<p class="intro">건별 플랫폼은 고용 계약이 아니라 개인 사업자처럼 일하는 구조야. 그래서 아래를 챙겨야 해.</p>
+<div class="three">
+<div><h3>회사 겸업 규정</h3><p>계약직이 아니어도 취업규칙에 부업 신고 조항이 있을 수 있어. 본업과 겹치는 일은 특히 먼저 확인해.</p></div>
+<div><h3>종합소득세 신고</h3><p>해외 플랫폼 수입도 다음 해 5월 종합소득세 신고 대상이야. 금액이 커지면 세무사 상담을 추천해.</p></div>
+<div><h3>달러 받을 계좌</h3><p>PayPal과 Payoneer는 미리 만들어 둬. 아래 플랫폼 대부분이 둘 중 하나로 정산해.</p></div>
+</div>
+</div></section>
+
+<main class="band" id="jobs"><div class="wrap">
+<h2 style="font-size:clamp(24px,3.4vw,34px);margin-bottom:8px">일감 모음</h2>
+<p class="intro">난이도: 쉬움은 가입하면 바로 시작, 보통은 시험이나 심사가 있음, 어려움은 프로필을 키우고 직접 수주해야 해.</p>
+<div class="filters" role="group" aria-label="난이도 필터">
+<button type="button" id="f0" data-lv="0" aria-pressed="true">전체</button>
+<button type="button" id="f1" data-lv="1" aria-pressed="false">쉬움</button>
+<button type="button" id="f2" data-lv="2" aria-pressed="false">보통</button>
+<button type="button" id="f3" data-lv="3" aria-pressed="false">어려움</button>
+</div>
+<div class="count" id="count">13곳 · 전부 상시 가입, 아무 때나 건별로</div>
+<div id="list">
+<section class="cat" id="ai"><h3>AI 답변 평가<small>작업 단위로 골라서 · 3곳</small></h3><p>한국어 AI 답변을 채점하고 고쳐 쓰는 일이야. 최소 근무 시간 없이 올라온 작업을 원할 때 골라서 해. 시험을 통과해야 일이 열리니까 여러 곳에 같이 가입해 두는 게 좋아.</p><div class="grid">
+<article class="job" data-lv="2"><div class="top"><h4>DataAnnotation 한국어 전문가</h4><span class="lv l2">보통</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">최대 시간당 $40</div><p>한국어 AI 답변의 말투, 존댓말, 조사를 검수하고 더 나은 답을 직접 써.</p><p class="note">가입 시험을 통과하면 원하는 시간에 작업을 골라서 해. 정산은 매주야.</p><p class="note warn">한국 거주자도 가입할 수 있는지는 확실하지 않음</p>
+<div class="btns"><a class="btn" href="https://dataannotation.tech/job-board/korean-expert" target="_blank" rel="noopener">지원하기</a> <span class="url">https://dataannotation.tech/job-board/korean-expert</span></div></article>
+<article class="job" data-lv="1"><div class="top"><h4>Welo Data 한국어 AI 트레이너</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">프로젝트별 공개</div><p>라벨링, 챗봇 답변 평가, 프롬프트 작성 같은 단기 프로젝트야.</p><p class="note">인재풀에 등록해 두면 맞는 프로젝트가 생길 때 연락이 와. 프로젝트는 며칠에서 몇 주짜리고, 한국 거주자도 가능해.</p>
+<div class="btns"><a class="btn" href="https://jobs.lever.co/weloglobal/9fdfb774-6bc5-40bb-a76e-5a306036833e" target="_blank" rel="noopener">등록하기</a> <span class="url">https://jobs.lever.co/weloglobal/9fdfb774-6bc5-40bb-a76e-5a306036833e</span></div></article>
+<article class="job" data-lv="2"><div class="top"><h4>Appen Experts (구 CrowdGen)</h4><span class="lv l2">보통</span></div>
+<div class="reg">호주 플랫폼</div><div class="pay">프로젝트마다 시급 공개</div><p>번역 평가, 음성 녹음, 데이터 평가 같은 프로젝트에 골라서 참여해.</p><p class="note">가입 후 검증을 거치면 맞는 프로젝트가 매칭돼. 시작 전에 시급이 공개되고, PayPal, Payoneer, 은행 송금으로 월 정산이야.</p><p class="note warn">지금 열린 한국어 프로젝트가 있는지는 가입 후에 확인해야 해</p>
+<div class="btns"><a class="btn" href="https://experts.appen.com/sign-up" target="_blank" rel="noopener">가입하기</a> <span class="url">https://experts.appen.com/sign-up</span></div></article>
+</div></section>
+<section class="cat" id="trans"><h3>번역·전사<small>1건씩 · 4곳</small></h3><p>올라온 번역이나 녹음 받아쓰기(전사) 건을 하나씩 골라서 끝내는 구조야. 영↔한 번역 건은 ProZ에서 언어쌍으로 찾을 수 있어.</p><div class="grid">
+<article class="job" data-lv="1"><div class="top"><h4>GoTranscript 한국어 전사</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">영국 플랫폼</div><div class="pay">오디오 1분당 $0.50~$1.20</div><p>인터뷰, 강의, 팟캐스트 녹음을 한국어로 받아써. 원하는 작업을 골라서 해.</p><p class="note">퀴즈와 짧은 받아쓰기 테스트로 10~20분이면 지원이 끝나. 매주 금요일에 PayPal, Payoneer로 정산돼.</p>
+<div class="btns"><a class="btn" href="https://gotranscript.com/korean-transcription-job" target="_blank" rel="noopener">지원하기</a> <span class="url">https://gotranscript.com/korean-transcription-job</span></div></article>
+<article class="job" data-lv="1"><div class="top"><h4>GoTranscript 한국어 번역</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">영국 플랫폼</div><div class="pay">단어당 최대 $0.10</div><p>짧은 번역 건을 하나씩 처리해.</p><p class="note">지원은 2단계고, 매주 PayPal, Payoneer로 정산돼.</p>
+<div class="btns"><a class="btn" href="https://gotranscript.com/korean-translation-jobs" target="_blank" rel="noopener">지원하기</a> <span class="url">https://gotranscript.com/korean-translation-jobs</span></div></article>
+<article class="job" data-lv="2"><div class="top"><h4>Gengo</h4><span class="lv l2">보통</span></div>
+<div class="reg">일본 플랫폼</div><div class="pay">단어당 지급</div><p>올라오는 번역 건을 골라서 해. PC, 태블릿, 폰으로 작업할 수 있어.</p><p class="note">무료 가입 후 2단계 시험을 통과해야 일을 받을 수 있어.</p>
+<div class="btns"><a class="btn" href="https://gengo.com/translators" target="_blank" rel="noopener">번역가 지원</a> <span class="url">https://gengo.com/translators</span></div></article>
+<article class="job" data-lv="3"><div class="top"><h4>ProZ</h4><span class="lv l3">어려움</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">건별 견적</div><p>번역 의뢰가 올라오는 게시판이야. 언어쌍으로 영→한, 한→영을 골라서 견적을 내.</p><p class="note">경력이 쌓일수록 유리해.</p>
+<div class="btns"><a class="btn" href="https://www.proz.com/translation-jobs" target="_blank" rel="noopener">번역 의뢰 보기</a> <span class="url">https://www.proz.com/translation-jobs</span></div></article>
+</div></section>
+<section class="cat" id="gig"><h3>재능 판매<small>주문 1건씩, 단가 최고 · 2곳</small></h3><p>내 서비스를 상품으로 올려 두고 주문이 들어온 것만 처리해. 마케팅 경력이 있다면 &quot;한국 인플루언서 리스트업&quot;, &quot;한국 SNS 진출 전략&quot;, &quot;한국어 광고 카피&quot;, 한국어 보이스오버 같은 상품을 만들 수 있어. 본업과 겹치는 분야라면 겸업 규정 확인이 필수야.</p><div class="grid">
+<article class="job" data-lv="2"><div class="top"><h4>Fiverr</h4><span class="lv l2">보통</span></div>
+<div class="reg">이스라엘 플랫폼</div><div class="pay">상품 가격 직접 설정</div><p>&quot;한국 인플루언서 20명 리스트업&quot;, &quot;한국어 광고 카피 5개&quot;, &quot;한국어 보이스오버 1분&quot;처럼 서비스를 상품으로 올려서 주문 1건씩 받아.</p><p class="note">주문이 들어온 것만 하니까 건별 구조에 가장 가까워.</p>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/start_selling" target="_blank" rel="noopener">판매자 시작</a> <span class="url">https://www.fiverr.com/start_selling</span></div></article>
+<article class="job" data-lv="3"><div class="top"><h4>Upwork</h4><span class="lv l3">어려움</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">건별 고정가</div><p>올라온 프로젝트에 제안서를 내고 수주해. 한국 마케팅, 번역, 인플루언서 섭외 의뢰가 꾸준히 올라와.</p><p class="note">시간제·장기 의뢰는 거르고 고정가(fixed-price) 의뢰만 골라.</p>
+<div class="btns"><a class="btn" href="https://www.upwork.com/nx/signup/?dest=home" target="_blank" rel="noopener">프리랜서 가입</a> <span class="url">https://www.upwork.com/nx/signup/?dest=home</span></div></article>
+</div></section>
+<section class="cat" id="photo"><h3>사진·영상 판매<small>한 번 올리면 계속 · 4곳</small></h3><p>한국 여행·한옥·궁궐 사진과 짧은 영상을 스톡 사이트에 올려서 팔릴 때마다 받는 구조야. 같은 사진을 여러 곳에 올려도 돼. 1장당 수익은 작아서 보조 수입으로 생각해.</p><div class="grid">
+<article class="job" data-lv="1"><div class="top"><h4>Adobe Stock 기고자</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">판매당 로열티</div><p>한국 풍경, 한옥, 거리 사진을 올려서 팔아.</p><p class="note">사람 얼굴이 나오면 모델 동의서가 필요해.</p><p class="note warn">1장당 수익은 확실하지 않음</p>
+<div class="btns"><a class="btn" href="https://contributor.stock.adobe.com" target="_blank" rel="noopener">기고자 가입</a> <span class="url">https://contributor.stock.adobe.com</span></div></article>
+<article class="job" data-lv="1"><div class="top"><h4>Shutterstock 기고자</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">판매당 로열티</div><p>Adobe Stock과 같은 사진을 함께 올려도 돼.</p><p class="note warn">1장당 수익은 확실하지 않음</p>
+<div class="btns"><a class="btn" href="https://submit.shutterstock.com" target="_blank" rel="noopener">기고자 가입</a> <span class="url">https://submit.shutterstock.com</span></div></article>
+<article class="job" data-lv="1"><div class="top"><h4>Alamy</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">영국 플랫폼</div><div class="pay">판매가의 최대 50%</div><p>여행·다큐 사진 수요가 많은 스톡 사이트야. 한국 생활 사진이 잘 맞아.</p><p class="note">만 18세 이상이면 누구나 기고자 계정을 만들 수 있어.</p>
+<div class="btns"><a class="btn" href="https://www.alamy.com/contributors" target="_blank" rel="noopener">기고자 가입</a> <span class="url">https://www.alamy.com/contributors</span></div></article>
+<article class="job" data-lv="1"><div class="top"><h4>Pond5</h4><span class="lv l1">쉬움</span></div>
+<div class="reg">미국 플랫폼</div><div class="pay">판매가의 30~40%</div><p>짧은 영상 클립 위주 스톡 사이트야. 서울 거리, 궁궐 영상을 올려.</p><p class="note">업로드는 무료고, 잔액이 $25를 넘으면 매달 15일에 PayPal, Payoneer로 정산돼.</p>
+<div class="btns"><a class="btn" href="https://www.pond5.com/sell-your-media" target="_blank" rel="noopener">판매 시작</a> <span class="url">https://www.pond5.com/sell-your-media</span></div></article>
+</div></section>
+</div>
+<div class="empty" id="empty">이 난이도에 해당하는 곳이 없어. 다른 난이도를 눌러 봐.</div>
+</div></main>
+
+<section class="band plans" id="plans"><div class="wrap">
+<h2>튜터링 없이 월 약 100만원, 2가지 조합 예시</h2>
+<p class="intro">처음엔 가입만 하면 되는 A안으로 수입을 만들고, 3개월쯤 뒤 재능 판매 리뷰가 쌓이면 시간 대비 단가가 높은 B안으로 옮기는 흐름을 추천해.</p>
+<div class="two">
+<div class="plan">
+<h3>A안 · 바로 시작형</h3>
+<div class="tot">≈ $705 / 약 99만원</div>
+<div class="rows">
+<div class="row"><span>AI 평가 주 5시간</span><div class="track"><span style="width:61%"></span></div><b>$430</b></div>
+<div class="row"><span>전사 주 3시간</span><div class="track"><span class="c" style="width:22%"></span></div><b>$155</b></div>
+<div class="row"><span>번역 월 1,500단어</span><div class="track"><span style="width:17%"></span></div><b>$120</b></div>
+</div>
+<p class="note" style="margin:12px 0 0">AI 평가 승인이 늦어지면 그 시간을 전사로 돌려. 전사는 가입이 10~20분이면 끝나.</p>
+</div>
+<div class="plan">
+<h3>B안 · 고단가형 (3개월 후)</h3>
+<div class="tot">≈ $700 / 약 98만원</div>
+<div class="rows">
+<div class="row"><span>마케팅 상품 월 1건</span><div class="track"><span style="width:57%"></span></div><b>$400</b></div>
+<div class="row"><span>AI 평가 주 3.5시간</span><div class="track"><span class="c" style="width:43%"></span></div><b>$300</b></div>
+</div>
+<p class="note" style="margin:12px 0 0">마케팅 상품 $400은 예시 금액이야. 실제 시세는 확실하지 않아서 첫 주문에서 확인해야 해.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band sec" id="steps"><div class="wrap">
+<h2>실행 순서</h2>
+<p class="intro">심사가 오래 걸리는 곳부터 먼저 넣어 두는 게 핵심이야.</p>
+<ol class="steps">
+<li><b>오늘</b><p>PayPal과 Payoneer 계정을 만들고, 회사 부업 규정을 확인해.</p></li>
+<li><b>1주차</b><p>DataAnnotation, Welo Data, Appen Experts에 가입하고 시험을 봐. 결과가 나오기까지 시간이 걸려.</p></li>
+<li><b>1주차</b><p>기다리는 동안 GoTranscript 전사·번역과 Gengo 시험을 봐. 붙으면 바로 건별 작업을 시작할 수 있어.</p></li>
+<li><b>틈틈이</b><p>직접 찍은 한국 사진을 Adobe Stock, Shutterstock, Alamy에 올려 둬. 한 번 올리면 팔릴 때마다 들어와.</p></li>
+<li><b>3개월차</b><p>Fiverr와 Upwork에 한국 시장 마케팅 상품을 열고 B안으로 옮겨 가.</p></li>
+</ol>
+</div></section>
+
+<section class="band checks" id="removed"><div class="wrap">
+<h2>뺀 곳과 이유</h2>
+<p class="intro">검토했지만 아래 이유로 넣지 않은 곳이야.</p>
+<ul class="out">
+<li><b>italki, Preply, AmazingTalker, Cafetalk</b><span>튜터링은 학생과 정한 시간에 맞춰야 하고, 학생을 모으는 데 시간이 많이 들어.</span></li>
+<li><b>TELUS, RWS, Welocalize, TransPerfect 등 개별 채용 공고</b><span>마감되거나 바뀌기 쉽고, 주당 시간을 정해 두는 계약 구조야.</span></li>
+<li><b>단발 음성 녹음 공고 (LXT, Andovar 등)</b><span>한 번에 끝나는 좋은 일감이지만 공고마다 금방 마감돼. LXT 공고는 이미 닫혔어.</span></li>
+<li><b>Outlier 한국어 페이지</b><span>링크가 "페이지 없음"으로 바뀌었고, 공개된 기회 목록에 한국어 프로젝트가 없어.</span></li>
+<li><b>Respondent, Prolific, Mindrift</b><span>한국 거주자 참여나 한국어 일감이 있는지 확인이 안 돼.</span></li>
+<li><b>coconala</b><span>일본어로 상품 페이지와 고객 응대를 해야 해서 영어·한국어만으로는 어려워.</span></li>
+<li><b>Flitto, HelloTalk</b><span>Flitto는 국내 회사라 외화 수입으로 보기 어렵고, HelloTalk은 교사 수익 구조가 공개돼 있지 않아.</span></li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<b style="color:#fff">확인 방법</b>
+<p style="margin:8px 0 0">각 버튼의 가입·지원 페이지를 2026년 12월 19~20일에 직접 열어서 확인했어. 수수료와 단가는 각 플랫폼 페이지에 적힌 내용 기준이야. 정책은 바뀔 수 있으니 가입할 때 한 번 더 확인해.</p>
+</div></footer>
+
+<script>
+{
+const btns=[...document.querySelectorAll('.filters button')],cards=[...document.querySelectorAll('.job')],cnt=document.getElementById('count'),emp=document.getElementById('empty');
+const draw=lv=>{let t=0;cards.forEach(c=>{const on=!lv||+c.dataset.lv===lv;c.hidden=!on;if(on)t++});
+document.querySelectorAll('.cat').forEach(s=>{const n=s.querySelectorAll('.job:not([hidden])').length;s.hidden=!n;const sm=s.querySelector('small');sm.textContent=sm.textContent.replace(/\d+곳/,n+'곳')});
+cnt.textContent=t+'곳 표시 중 · 전부 상시 가입, 아무 때나 건별로';emp.style.display=t?'none':'block'};
+btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw(+b.dataset.lv)}));
+}
+</script>
+</body>
+</html>
