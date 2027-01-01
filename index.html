@@ -105,6 +105,9 @@ ol.steps p{margin:0}
 footer{background:var(--g);color:#cfe5dd;font-size:14px}
 footer a{color:var(--lime)}
 footer ul{margin:8px 0 0;padding-left:18px}
+.pay-krw{color:var(--acc);font-size:14px;font-weight:600;line-height:1.45;margin:3px 0 9px;overflow-wrap:anywhere}
+.fx-info{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 16px;color:var(--mut);font-size:13px;line-height:1.55}
+.fx-info b{display:block;color:var(--ink);margin-bottom:3px}.fx-info a{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -142,14 +145,14 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <div class="goal" aria-label="월 조합 예시">
 
 <h2>월 100만원 목표</h2>
-<div class="sum">≈ US$690</div>
-<div class="sub">US$1 = ₩1,450 가정 · 플랫폼 비용 차감 후, 세전</div>
-<div class="bar"><span class="a" style="width:100%">월 목표 $690</span></div>
-<div class="tick"><span>$0</span><span>$690</span></div>
+<div class="sum" id="fx-target">환율 조회 중…</div>
+<div class="sub" id="fx-goal-sub">최신 환율 조회 중 · 플랫폼 비용 차감 후, 세전</div>
+<div class="bar"><span class="a" id="fx-bar" style="width:100%">월 목표 환산 중</span></div>
+<div class="tick"><span>$0</span><span id="fx-tick">조회 중</span></div>
 <div class="legend">
-<div><span><i style="background:var(--lime)"></i>실수령 단가 $15/유급 시간</span><b>약 46시간</b></div>
-<div><span><i style="background:var(--coral)"></i>실수령 단가 $25/유급 시간</span><b>약 28시간</b></div>
-<div><span><i style="background:#fff"></i>실수령 단가 $40/유급 시간</span><b>약 17.3시간</b></div>
+<div><span><i style="background:var(--lime)"></i>실수령 단가 $15/유급 시간</span><b id="fx-hours-15">조회 중</b></div>
+<div><span><i style="background:var(--coral)"></i>실수령 단가 $25/유급 시간</span><b id="fx-hours-25">조회 중</b></div>
+<div><span><i style="background:#fff"></i>실수령 단가 $40/유급 시간</span><b id="fx-hours-40">조회 중</b></div>
 </div>
 <p class="meta" style="margin-top:12px">단가는 가정이지 실제 시세나 예상 수입이 아니야. 심사·제안서·대기·무급 수정 시간은 별도이고, 환전 비용과 세금에 따라 필요한 매출이 달라져.</p>
 </div>
@@ -168,6 +171,7 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <main class="band" id="jobs"><div class="wrap">
 <h2 style="font-size:clamp(24px,3.4vw,34px);margin-bottom:8px">일감 모음</h2>
 <p class="intro">쉬움은 신청·작업 준비가 단순한 편, 보통은 시험·장비·파트너 등 추가 조건이 있는 일, 어려움은 직접 견적·수주가 필요한 일이야. 쉬워도 바로 일할 수 있다는 뜻은 아니야.</p>
+<div class="fx-info"><b>외화 보수 → 원화 자동 환산</b><div id="fx-status" role="status" aria-live="polite">최신 환율 조회 중…</div><div>5분마다 조회 (시장 휴장·데이터 지연 가능). 표시 금액은 공고의 원통화 기준 추정 원화이며, 실제 입금액은 플랫폼 수수료·환전 비용·세금 등에 따라 달라져.</div></div>
 <div class="filters" role="group" aria-label="난이도 필터">
 <button type="button" id="f0" data-lv="0" aria-pressed="true">전체</button>
 <button type="button" id="f1" data-lv="1" aria-pressed="false">쉬움</button>
@@ -237,13 +241,13 @@ footer ul{margin:8px 0 0;padding-left:18px}
 <section class="band plans" id="plans"><div class="wrap">
 
 <h2>월 100만원을 역산하는 두 가지 방법</h2>
-<p class="intro">수수료 차감 후 월 $690, 세전 목표. 아래는 일감이 충분히 있었을 때 필요한 양의 예시일 뿐 실제 수입 전망이 아니야.</p>
+<p class="intro" id="fx-plan-intro">환율 조회 후 월 목표에 필요한 작업량을 표시해. 실제 수입 전망이 아니야.</p>
 <div class="two">
-<div class="plan"><h3>A안 · 승인된 프로젝트로 채우기</h3><div class="tot">예: $25 × 27.6 유급시간</div>
-<div class="rows"><div class="row"><span>유급 작업 시간</span><div class="track"><span style="width:100%"></span></div><b>약 28시간</b></div></div>
+<div class="plan"><h3>A안 · 승인된 프로젝트로 채우기</h3><div class="tot" id="fx-plan-a">예: $25/시간</div>
+<div class="rows"><div class="row"><span>유급 작업 시간</span><div class="track"><span style="width:100%"></span></div><b id="fx-plan-a-hours">조회 중</b></div></div>
 <p class="note" style="margin:12px 0 0">전사 공고가 오디오 1시간에 $40이고 실제로 4시간이 걸리면, 수수료 전 실제 단가는 시간당 $10이야. 첫 건부터 대기·검수·수정에 쓴 시간도 기록해.</p></div>
-<div class="plan"><h3>B안 · 결과물 기준으로 받기</h3><div class="tot">예: 실수령 $100 × 7건</div>
-<div class="rows"><div class="row"><span>거래별 실수령 예시</span><div class="track"><span class="c" style="width:100%"></span></div><b>$700</b></div></div>
+<div class="plan"><h3>B안 · 결과물 기준으로 받기</h3><div class="tot" id="fx-plan-b">예: 건당 실수령 $100</div>
+<div class="rows"><div class="row"><span>거래별 실수령 예시</span><div class="track"><span class="c" style="width:100%"></span></div><b id="fx-plan-b-total">조회 중</b></div></div>
 <p class="note" style="margin:12px 0 0">한국어 화면 10개를 읽고 오해 소지가 있는 문구를 캡처·전후 문장·이유로 정리하는 식. $100은 판매 검증이 안 된 가정이고, 건당 가격은 분량과 수정 범위를 보고 정해.</p></div>
 </div>
 </div></section>
@@ -293,5 +297,92 @@ cnt.textContent=t+'곳 표시 중 · 상태와 지원 조건은 카드별로 확
 btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw(+b.dataset.lv)}));
 }
 </script>
+
+<!-- 원화 환산: 새 일감은 .pay에 원통화와 금액·지급 단위를 유지하면 자동 계산됩니다. -->
+<script>
+{
+const sources=[
+ {url:'https://fxapi.app/api/usd.json',name:'fxapi.app',link:'https://fxapi.app/',interval:5,parse:d=>({rates:d.rates,date:d.timestamp,base:d.base})},
+ {url:'https://api.exchangerate.fun/latest?base=USD',name:'ExchangeRate.fun',link:'https://exchangerate.fun/',interval:60,parse:d=>({rates:d.rates,date:new Date(d.timestamp*1000).toISOString(),base:d.base})},
+ {url:'https://open.er-api.com/v6/latest/USD',name:'ExchangeRate-API',link:'https://www.exchangerate-api.com/',interval:1440,parse:d=>({rates:d.rates,date:d.time_last_update_utc,base:d.base_code})}
+];
+const key='remote-gig-fx-v1', goal=1000000, fmt=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+const dec=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
+const timeFmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+const symbol={ '$':'USD','US$':'USD','AU$':'AUD','A$':'AUD','CA$':'CAD','C$':'CAD','HK$':'HKD','S$':'SGD','NZ$':'NZD','NT$':'TWD','£':'GBP','€':'EUR','₹':'INR','₩':'KRW' };
+const iso='USD|GBP|EUR|INR|JPY|CNY|AUD|CAD|HKD|SGD|NZD|TWD|CHF|THB|MYR|AED|IDR|PHP|VND|KRW';
+const prefix='(?:US\\$|AU\\$|CA\\$|HK\\$|NZ\\$|NT\\$|A\\$|C\\$|S\\$|\\$|£|€|₹|₩|'+iso+')';
+const number='\\d[\\d,]*(?:\\.\\d+)?';
+const range='(?:\\s*[~～–—-]\\s*(?:'+prefix+'\\s*)?('+number+'))?';
+const pattern=new RegExp('('+prefix+')\\s*('+number+')'+range+'(?:\\s*('+iso+')\\b)?|('+number+')'+range+'\\s*('+iso+')\\b','g');
+const cards=[...document.querySelectorAll('.job .pay')].map(el=>{
+ const original=el.textContent.trim();
+ const test=new RegExp(pattern.source);if(!test.test(original))return null;
+ const out=document.createElement('div');out.className='pay-krw';out.textContent='원화 환산 조회 중…';el.after(out);
+ return {original,out};
+}).filter(Boolean);
+const valid=d=>!!(d&&d.base==='USD'&&Number.isFinite(+d.rates?.KRW)&&+d.rates.KRW>0&&Number.isFinite(Date.parse(d.date))&&Date.parse(d.date)<=Date.now()+300000);
+let last=null, busy=false;
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(valid(saved)&&sources[saved.index]&&Date.now()-Date.parse(saved.date)<7*86400000)last=saved}catch{}
+function amount(n,c,d){const v=c==='USD'?1:+d.rates[c];return v>0?fmt.format(Math.round(Number(n.replaceAll(',',''))*+d.rates.KRW/v)):null}
+function convert(original,d){
+ let changed=false, missing=false;
+ const result=original.replace(pattern,(whole,p,n1,n2,after,m1,m2,code)=>{
+  const c=after||code||symbol[p]||p;
+  const x=amount(n1||m1,c,d), second=n2||m2, y=second?amount(second,c,d):null;
+  if(x===null||(second&&y===null)){missing=true;return whole;}
+  changed=true;return '약 '+x+(second?'~'+y:'')+'원';
+ });
+ return changed?result.replace(/약\s+약\s+/g,'약 ')+(missing?' (일부 통화 환산 불가)':''):'해당 통화 환율 확인 불가';
+}
+function set(id,t){const el=document.getElementById(id);if(el)el.textContent=t;}
+function render(d,warning=''){
+ const rate=+d.rates.KRW, target=goal/rate, s=sources[d.index];
+ const label=warning?warning+' · ':'';
+ const stamp=timeFmt.format(new Date(d.date))+' KST';
+ cards.forEach(({original,out})=>{out.textContent=convert(original,d);out.title='환율 기준 '+stamp+' · 수수료 및 세금 차감 전 환산';});
+ const status=document.getElementById('fx-status');
+ status.replaceChildren(document.createTextNode(label+'USD 1 = '+dec.format(rate)+'원 · '+stamp+' · '));
+ const link=document.createElement('a');link.href=s.link;link.target='_blank';link.rel='noopener';link.textContent=(s.interval===1440?'Rates By Exchange Rate API':s.name)+' ('+(s.interval===1440?'일별':s.interval+'분 단위')+')';status.append(link);
+ set('fx-target','≈ US$'+fmt.format(target));
+ set('fx-goal-sub','US$1 = ₩'+dec.format(rate)+' · 플랫폼 비용 차감 후, 세전');
+ set('fx-bar','월 목표 $'+fmt.format(target));set('fx-tick','$'+fmt.format(target));
+ [15,25,40].forEach(n=>set('fx-hours-'+n,'약 '+dec.format(target/n)+'시간'));
+ set('fx-plan-intro','수수료 차감 후 월 약 $'+fmt.format(target)+', 세전 목표. 아래는 필요한 작업량 예시일 뿐 실제 수입 전망이 아니야.');
+ set('fx-plan-a','예: $25 × '+dec.format(target/25)+' 유급시간');
+ set('fx-plan-a-hours','약 '+dec.format(target/25)+'시간');
+ const jobs=Math.ceil(target/100);set('fx-plan-b','예: 실수령 $100 × '+jobs+'건');
+ set('fx-plan-b-total','$'+fmt.format(jobs*100));
+}
+async function refresh(){
+ if(busy)return;busy=true;
+ let found=false;
+ try{
+ for(let i=0;i<sources.length;i++){
+  const s=sources[i];
+  try{
+   const res=await fetch(s.url,{signal:AbortSignal.timeout(6500),credentials:'omit'});
+   if(!res.ok)throw Error('rate unavailable');
+   const d={...s.parse(await res.json()),index:i};
+   if(!valid(d))throw Error('invalid rate');
+   const age=Date.now()-Date.parse(d.date);
+   if(age> Math.max(s.interval*3*60000,90*60000))throw Error('stale rate');
+   if(!last||Date.parse(d.date)>=Date.parse(last.date)||Date.now()-Date.parse(last.date)>7*86400000)last=d;
+   try{localStorage.setItem(key,JSON.stringify(last))}catch{}
+   render(last,last!==d?'최신 조회 지연 · 마지막 확인값':(last.index===0?'':'대체 환율'));found=true;break;
+  }catch{}
+ }
+ if(!found){
+  if(last&&Date.now()-Date.parse(last.date)<7*86400000)render(last,'최신 조회 실패 · 마지막 확인값');
+  else{set('fx-status','환율 조회 실패 · 잠시 후 자동 재시도');cards.forEach(({out})=>{out.textContent='원화 환산 일시 불가'});}
+ }
+ }finally{busy=false}
+}
+if(last)render(last,'저장된 환율 · 새로 조회 중');
+refresh();setInterval(refresh,300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+}
+</script>
+
 </body>
 </html>
